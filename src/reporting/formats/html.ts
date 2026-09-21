@@ -28,6 +28,16 @@ export function generateHtmlReport(report: SecurityReport): void {
       f.severity?.toUpperCase() === 'LOW' || f.severity?.toUpperCase() === 'INFO' || !f.severity,
   ).length;
 
+  // Tally findings per ISO 27001 control so auditors can see coverage at a
+  // glance, without reading through every individual finding card.
+  const controlCounts = new Map<string, number>();
+  allFindings.forEach((f) => {
+    if (f.isoControl) {
+      controlCounts.set(f.isoControl, (controlCounts.get(f.isoControl) || 0) + 1);
+    }
+  });
+  const sortedControls = Array.from(controlCounts.entries()).sort((a, b) => b[1] - a[1]);
+
   const html = `
 <!DOCTYPE html>
 <html lang="en">
@@ -139,9 +149,51 @@ export function generateHtmlReport(report: SecurityReport): void {
             font-weight: bold;
             border-radius: 8px;
         }
+        .control-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .control-summary-table td {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .control-summary-table tr:last-child td {
+            border-bottom: none;
+        }
+        .control-summary-table .control-count {
+            text-align: right;
+            font-weight: bold;
+            color: #dc2626;
+        }
+        .findings-details summary {
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 1rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            list-style: none;
+        }
+        .findings-details summary::-webkit-details-marker {
+            display: none;
+        }
+        .findings-details summary::before {
+            content: '▶';
+            display: inline-block;
+            margin-right: 0.5rem;
+            transition: transform 0.15s;
+        }
+        .findings-details[open] summary::before {
+            transform: rotate(90deg);
+        }
         @media print {
             body { background: white; padding: 0; }
             .page { box-shadow: none; padding: 0; }
+            /* Ensure findings are visible in a printed/PDF copy even if the
+               <details> section was left collapsed on screen. */
+            .findings-details:not([open]) > *:not(summary) { display: block !important; }
         }
     </style>
 </head>
@@ -181,7 +233,23 @@ export function generateHtmlReport(report: SecurityReport): void {
             <p><strong>Observations (Low Severity):</strong> <span style="color: #2563eb">${observations}</span></p>
         </div>
 
-        <h2>Detailed Findings</h2>
+        <div class="summary-box">
+            <h2>ISO 27001:2022 Controls Triggered</h2>
+            <table class="control-summary-table">
+                ${sortedControls
+                  .map(
+                    ([control, count]) => `
+                <tr>
+                    <td class="control-ref">${control}</td>
+                    <td class="control-count">${count} finding${count === 1 ? '' : 's'}</td>
+                </tr>`,
+                  )
+                  .join('')}
+            </table>
+        </div>
+
+        <details class="findings-details">
+        <summary>Detailed Findings (${allFindings.length})</summary>
         ${allFindings
           .map((f, index) => {
             const findingId = `${reportId}-${String(index + 1).padStart(3, '0')}`;
@@ -251,6 +319,7 @@ export function generateHtmlReport(report: SecurityReport): void {
         `;
           })
           .join('')}
+        </details>
         `
         }
     </div>

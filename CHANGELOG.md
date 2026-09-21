@@ -4,7 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.4] - 2026-09-22
+
+### Changed
+
+- HTML NCR report now leads with an "ISO 27001:2022 Controls Triggered" summary table (control ref + finding count) directly after the Audit Summary, so auditors can see coverage at a glance.
+- The per-finding "Detailed Findings" section is now collapsed by default behind a `<details>`/`<summary>` toggle, based on auditor feedback that the full report was too dense to read through for every scan. Content still renders fully when printed or exported to PDF regardless of its on-screen collapsed state.
 
 ## [1.3.3] - 2026-09-17
 
