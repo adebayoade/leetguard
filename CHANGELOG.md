@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.5] - 2026-11-28
+
+### Fixed
+
+- The text report's abandonment warning now reads "N direct dependencies not updated in over 24 months". The previous wording ("packages not updated in over 2 years or deprecated") implied that transitive dependencies and npm deprecation status were checked, which they aren't.
+
+### Changed
+
+- README now states that abandonment detection covers direct dependencies only. It also refers to OSV "advisories" (not just CVEs), since not every advisory has a CVE ID, and drops unsubstantiated performance claims.
+
 ## [1.3.4] - 2026-09-22
 
 ### Changed
@@ -48,7 +58,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Versions 1.0.0 through 1.3.0 predate this changelog and aren't individually documented here. Their release history is visible via git tags (`git tag -l`) and the [npm version history](https://www.npmjs.com/package/leetguard?activeTab=versions) if needed — happy to backfill entries for those from commit history if that's useful.
 
-[Unreleased]: https://github.com/adebayoade/leetguard/compare/v1.3.3...HEAD
+[Unreleased]: https://github.com/adebayoade/leetguard/compare/v1.3.5...HEAD
+[1.3.5]: https://github.com/adebayoade/leetguard/compare/v1.3.4...v1.3.5
+[1.3.4]: https://github.com/adebayoade/leetguard/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/adebayoade/leetguard/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/adebayoade/leetguard/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/adebayoade/leetguard/compare/v1.3.0...v1.3.1
