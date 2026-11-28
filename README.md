@@ -1,6 +1,6 @@
 # LeetGuard
 
-LeetGuard is a lightning-fast, open-source CLI tool designed to parse package manager lockfiles and identify security anti-patterns across a project's dependency tree and source code. Built for modern **Node.js, React, and React Native** environments, it maps findings directly to **ISO 27001:2022 Annex A** controls, giving you immediate compliance and security insights without the noise of bloated commercial scanners.
+LeetGuard is an open-source CLI tool designed to parse package manager lockfiles and identify security anti-patterns across a project's dependency tree and source code. Built for modern **Node.js, React, and React Native** environments, it maps findings directly to **ISO 27001:2022 Annex A** controls, giving you compliance-oriented security insights from a single scan.
 
 ## Key Features
 
@@ -10,7 +10,7 @@ Cross-references your entire dependency tree against the Open Source Vulnerabili
 
 ### 2. Supply Chain Abandonment Detection
 
-A package without CVEs isn't necessarily secure if it hasn't been updated in 5 years. LeetGuard checks your direct dependencies against the npm Registry to flag any package that hasn't seen a release in the last **24 months** as a Supply Chain Risk.
+A package without known advisories isn't necessarily secure if it is no longer maintained. LeetGuard checks your **direct** dependencies (transitive dependencies are not checked for abandonment) against the npm Registry to flag any package that hasn't seen a release in the last **24 months** as a Supply Chain Risk.
 
 ### 3. AST Source Code Scanning
 
@@ -22,9 +22,9 @@ Goes beyond dependencies to look at your actual code. It recursively parses `.js
 
 ### 4. Persistent Filesystem Caching
 
-To dramatically speed up scans and prevent IP rate-limiting:
+To speed up repeat scans and avoid rate-limiting:
 
-- OSV CVE data is cached locally for **12 hours**.
+- OSV advisory data is cached locally for **12 hours**.
 - npm abandonment metrics are cached locally for **24 hours**.
   The cache is intelligently stored in `~/.leetguard/cache.json`, making subsequent runs virtually instantaneous.
 
@@ -61,7 +61,7 @@ If you omit the `--format` flag, LeetGuard will interactively prompt you to choo
 LeetGuard supports multiple output formats via the `--format` flag to accommodate both developers and automated CI/CD pipelines:
 
 - **`text`** (Default): A beautifully formatted, human-readable terminal output with color-coded findings and dependency traces.
-- **`json`**: Outputs the raw, structured findings array as JSON. Ideal for integrating LeetGuard into automated pipelines, SIEM tools, or custom dashboards. Includes exact package names, versions, severity levels, and CVE IDs.
+- **`json`**: Outputs the raw, structured findings array as JSON. Ideal for integrating LeetGuard into automated pipelines, SIEM tools, or custom dashboards. Includes exact package names, versions, severity levels, and advisory IDs (including CVE IDs where available).
 - **`audit`** and **`html`**: Both formats generate a formal ISO 27001 Non-Conformity Report (NCR) tailored for security auditors and compliance teams. They include:
   - **Dynamic NCR ID Generation**: Every scan automatically generates a unique report ID (e.g., `NCR-1F1AA65D`) using cryptographic randomness, and sequentially numbers every finding (e.g., `NCR-1F1AA65D-001`).
   - **Automated Severity Mapping**: Findings are mapped to compliance standards based on their OSV severity:

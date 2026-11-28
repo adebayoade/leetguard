@@ -55,7 +55,7 @@ export function generateTextReport(report: SecurityReport): void {
   if (report.abandonedPackages && report.abandonedPackages.length > 0) {
     console.log(
       chalk.yellow(
-        `[WARN]  ${report.abandonedPackages.length} packages not updated in over 2 years or deprecated`,
+        `[WARN]  ${report.abandonedPackages.length} direct dependencies not updated in over 24 months`,
       ),
     );
   } else {
